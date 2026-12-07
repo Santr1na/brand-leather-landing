@@ -1,0 +1,216 @@
+.card {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  transition: background-color 0.5s var(--ease-out);
+}
+
+.visual {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+}
+
+.media {
+  transition: transform 1.2s var(--ease-out);
+}
+
+.featured .media {
+  position: absolute !important;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto !important;
+}
+
+.hover {
+  position: absolute !important;
+  inset: 0;
+  opacity: 0;
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 1.2s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .card:hover .media {
+    transform: scale(1.035);
+  }
+  .card:hover .hover {
+    opacity: 1;
+  }
+}
+
+.tags {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  pointer-events: none;
+}
+
+.status {
+  color: var(--accent);
+}
+
+.plus {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  transition:
+    background-color 0.4s var(--ease-out),
+    color 0.4s var(--ease-out);
+}
+.card:hover .plus {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.info {
+  display: grid;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.name {
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.model {
+  font-weight: 400;
+  text-transform: none;
+  color: var(--fg-muted);
+}
+
+.price {
+  flex: none;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.onRequest {
+  color: var(--fg-muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-mono);
+}
+
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.view {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 6px;
+  margin-top: 2px;
+}
+
+/* Вся карточка кликабельна через «растянутую» кнопку */
+.view::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.view:focus-visible {
+  outline: none;
+}
+.view:focus-visible::after {
+  outline: 1px solid var(--fg);
+  outline-offset: -4px;
+}
+.view span:first-child {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  background-position: 0 100%;
+  transition: background-size var(--dur) var(--ease-out);
+}
+.card:hover .view span:first-child {
+  background-size: 100% 1px;
+}
+
+/* Крупная карточка */
+.featured .info {
+  padding: 18px 18px 16px;
+}
+.featured .name {
+  font-size: clamp(20px, 1.6vw, 28px);
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 1023px) {
+  .featured .visual {
+    flex: none;
+    aspect-ratio: 16 / 11;
+  }
+}
+
+@media (max-width: 767px) {
+  .info {
+    padding: 12px 10px 10px;
+    gap: 8px;
+  }
+  .row {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .name {
+    font-size: 14px;
+  }
+  .model {
+    display: block;
+  }
+  .featured .row {
+    flex-direction: row;
+  }
+  .featured .model {
+    display: inline;
+  }
+  .cat {
+    display: none;
+  }
+  .tags {
+    padding: 10px;
+  }
+  .plus {
+    display: none;
+  }
+}
+
+/* На тёмном кадре крупной карточки подписи светлые */
+.featured .tags {
+  color: var(--c-milk);
+}
+.featured .status {
+  color: #c9ae95;
+}

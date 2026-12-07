@@ -1,0 +1,127 @@
+.section {
+  padding-block: var(--section-pad);
+}
+
+.statement {
+  margin-top: clamp(32px, 4vw, 72px);
+  max-width: 17em;
+  font-size: clamp(34px, 5.2vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+}
+
+/* Фото, встроенное в строку заголовка */
+.inline {
+  display: inline-block;
+  width: 1.9em;
+  height: 0.78em;
+  vertical-align: -0.04em;
+  overflow: hidden;
+}
+.inline > * {
+  height: 100%;
+  aspect-ratio: auto !important;
+}
+
+.rowA {
+  margin-top: clamp(56px, 7vw, 120px);
+  align-items: end;
+}
+
+.wide {
+  grid-column: 1 / 8;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+}
+
+.text {
+  grid-column: 9 / 13;
+  display: grid;
+  gap: 18px;
+  font-size: var(--fs-body-l);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+.text .first {
+  color: var(--fg);
+}
+
+.rowB {
+  margin-top: clamp(56px, 6vw, 96px);
+  align-items: start;
+}
+
+.theses {
+  grid-column: 1 / 9;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.theses li {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.tNum {
+  color: var(--accent);
+}
+
+.tTitle {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: var(--ls-tight);
+  line-height: 1;
+}
+
+.tall {
+  grid-column: 10 / 13;
+  margin-top: clamp(24px, 4vw, 72px);
+}
+
+@media (max-width: 1023px) {
+  .wide {
+    grid-column: 1 / -1;
+  }
+  .text {
+    grid-column: 1 / 10;
+    margin-top: 40px;
+  }
+  .theses {
+    grid-column: 1 / -1;
+  }
+  .tall {
+    grid-column: 7 / 13;
+    grid-row: 1;
+    margin-top: 0;
+    margin-bottom: 48px;
+  }
+}
+
+@media (max-width: 767px) {
+  .statement {
+    font-size: clamp(30px, 9vw, 48px);
+    line-height: 1.02;
+  }
+  .text {
+    grid-column: 1 / -1;
+  }
+  .theses {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .tall {
+    grid-column: 5 / 13;
+  }
+  .caption span:last-child {
+    display: none;
+  }
+}

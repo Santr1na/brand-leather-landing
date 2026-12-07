@@ -1,0 +1,162 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  background: var(--bg);
+  color: var(--fg);
+  transition:
+    background-color 0.5s var(--ease-out),
+    color 0.5s var(--ease-out);
+  padding-right: var(--scrollbar, 0px);
+}
+
+/* ── Верхняя техническая строка ─────────────────────────── */
+.strip {
+  height: var(--strip-h);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto;
+  align-items: center;
+  gap: var(--gap);
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--line);
+  color: var(--fg-muted);
+}
+.strip > :nth-child(3) {
+  justify-self: end;
+}
+
+.now {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg);
+}
+.nowNum {
+  color: var(--accent);
+}
+.dot {
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+}
+
+/* ── Основная строка ────────────────────────────────────── */
+.bar {
+  height: var(--bar-h);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--gap);
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: inline-flex;
+  padding-block: 8px;
+}
+
+.nav ul {
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 2.2vw, 40px);
+}
+
+.link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 14px;
+  letter-spacing: -0.005em;
+  padding-block: 8px;
+}
+.linkNum {
+  color: var(--fg-muted);
+  font-size: 9px;
+  transform: translateY(-1px);
+  transition: color var(--dur-fast);
+}
+.link[aria-current] .linkNum {
+  color: var(--accent);
+}
+
+.link[aria-current] :global(.u-link) {
+  background-size: 100% 1px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cta {
+  --h: 38px !important;
+  min-height: 38px;
+}
+
+.burger,
+.mobileNow {
+  display: none;
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+}
+
+/* ── < 1024: бургер ─────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .strip,
+  .nav,
+  .cta {
+    display: none;
+  }
+  .bar {
+    grid-template-columns: auto 1fr;
+  }
+  .actions {
+    justify-content: flex-end;
+  }
+  .mobileNow {
+    display: block;
+    color: var(--fg-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .burger {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding-inline: 4px;
+    margin-right: -4px;
+  }
+  .burgerIcon {
+    display: grid;
+    gap: 5px;
+    width: 22px;
+  }
+  .burgerIcon span {
+    height: 1px;
+    background: currentColor;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .burger:hover .burgerIcon span:last-child {
+    transform: scaleX(0.6);
+    transform-origin: right;
+  }
+}
+
+@media (max-width: 420px) {
+  .mobileNow {
+    display: none;
+  }
+}

@@ -1,0 +1,118 @@
+.btn {
+  --h: 48px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: var(--h);
+  padding: 0 18px;
+  font-family: var(--f-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.wide {
+  width: 100%;
+}
+
+/* Заливка, которая «въезжает» снизу при наведении */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.label {
+  position: relative;
+}
+
+.icon {
+  display: inline-flex;
+  transition: transform 0.45s var(--ease-out);
+}
+.btn:hover .icon[data-dir='right'] {
+  transform: translateX(4px);
+}
+.btn:hover .icon[data-dir='up-right'] {
+  transform: translate(3px, -3px);
+}
+.btn:hover .icon[data-dir='down'] {
+  transform: translateY(3px);
+}
+
+/* Варианты (цвета берутся из темы секции) */
+.solid {
+  background: var(--fg);
+  color: var(--bg);
+}
+.solid::before {
+  background: var(--accent);
+}
+.solid:hover,
+.solid:focus-visible {
+  color: var(--c-milk);
+}
+
+.outline {
+  border: 1px solid var(--line-strong);
+  color: var(--fg);
+}
+.outline::before {
+  background: var(--fg);
+}
+.outline:hover,
+.outline:focus-visible {
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.line {
+  --h: 40px;
+  padding: 0;
+  gap: 40px;
+  border-bottom: 1px solid var(--line-strong);
+  overflow: visible;
+}
+.line::before {
+  display: none;
+}
+.line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur) var(--ease-out);
+}
+.line:hover::after,
+.line:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}

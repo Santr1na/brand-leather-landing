@@ -1,0 +1,143 @@
+.footer {
+  padding-top: clamp(140px, 14vw, 260px);
+  overflow: hidden;
+}
+
+.top {
+  margin-top: clamp(24px, 3vw, 48px);
+  align-items: end;
+}
+
+.title {
+  grid-column: 1 / 8;
+  font-size: var(--fs-h2);
+  line-height: 0.86;
+  letter-spacing: var(--ls-display);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.cta {
+  grid-column: 9 / 13;
+  display: grid;
+  gap: 10px;
+}
+.ctaText {
+  font-size: var(--fs-body-l);
+  line-height: 1.4;
+  margin-bottom: 14px;
+  max-width: 34ch;
+}
+
+.cols {
+  margin-top: clamp(64px, 7vw, 120px);
+  border-top: 1px solid var(--line-strong);
+  row-gap: 40px;
+}
+
+.col {
+  grid-column: span 3;
+  padding-top: 16px;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  font-size: 15px;
+}
+.col p {
+  color: var(--fg-muted);
+  max-width: 30ch;
+}
+.col ul {
+  display: grid;
+  gap: 8px;
+}
+.col li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: baseline;
+}
+.col li:only-child,
+.col li:has(> a:only-child),
+.col li:has(> span:only-child) {
+  grid-template-columns: 1fr;
+}
+.col li > a {
+  justify-self: start;
+}
+
+.demo {
+  margin-top: 8px;
+  color: var(--accent);
+}
+
+/* Гигантский логотип */
+.word {
+  margin-top: clamp(64px, 8vw, 140px);
+  padding-inline: var(--gutter);
+  line-height: 0;
+}
+.word svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 1;
+  overflow: visible;
+}
+.word text {
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: 230px;
+  letter-spacing: -0.04em;
+  fill: var(--c-graphite);
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 18px;
+  margin-top: clamp(8px, 1vw, 16px);
+  border-top: 1px solid var(--line);
+}
+
+.up {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.up:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 1023px) {
+  .title {
+    grid-column: 1 / -1;
+  }
+  .cta {
+    grid-column: 1 / 9;
+    margin-top: 40px;
+  }
+  .col {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 767px) {
+  .cta {
+    grid-column: 1 / -1;
+  }
+  .cta > a {
+    justify-content: space-between;
+  }
+  .col {
+    grid-column: 1 / -1;
+  }
+  .bottom {
+    flex-wrap: wrap;
+  }
+  .bottom > :global(.mono-s) {
+    order: 3;
+    width: 100%;
+  }
+}

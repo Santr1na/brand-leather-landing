@@ -1,0 +1,45 @@
+.index {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.num {
+  color: var(--accent);
+}
+
+.rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+}
+
+/* Знак: прямоугольник с вырезом — «срез кожи» */
+.logoMark {
+  width: 14px;
+  height: 18px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 62% 100%, 0 100%);
+}
+
+.logoName {
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 480px) {
+  .index > :global(.muted) {
+    display: none;
+  }
+}
